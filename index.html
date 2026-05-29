@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Yuna concept by Léa : coiffure naturelle, massages et réflexologie à Biguglia</title>
+<meta name="description" content="Un cocon de bien-être à Biguglia : coiffure naturelle Natulique, massages et réflexologie réunis par Léa, 15 ans d'expérience. Réservation sur Planity."/>
+<meta name="theme-color" content="#FBF3EC"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Cormorant:ital,wght@0,400;0,500;0,600;1,500&family=Mulish:wght@400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="./tailwind.css"/>
+<style>
+  :root{
+    --bg:#FBF3EC; --ink:#3A2A22; --ink-2:#8A6F60; --accent:#C0633C;
+    --line:#E6D6C6; --sauge:#8FA68A; --or:#B98A4E; --spa:#3E7C95;
+    --ambient:#FBF3EC;
+  }
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Mulish',system-ui,sans-serif;
+    color:var(--ink);
+    background:var(--ambient);
+    transition:background-color 1.2s ease;
+    overflow-x:hidden;
+  }
+  .font-script{font-family:'Dancing Script',cursive;}
+  .font-display{font-family:'Cormorant',serif;letter-spacing:-0.005em;}
+  .eyebrow{font-family:'Mulish',sans-serif;font-weight:600;letter-spacing:0.22em;text-transform:uppercase;font-size:0.74rem;}
+  .lede{line-height:1.7;}
+
+  /* Reveals protégés */
+  .js-ready [data-reveal]{opacity:0;transform:translateY(18px);animation:autoreveal .55s ease-out .25s forwards;}
+  @keyframes autoreveal{to{opacity:1;transform:translateY(0)}}
+
+  /* Scrim permanent texte sur photo */
+  .scrim{
+    position:absolute;inset:0;pointer-events:none;
+    background:
+      radial-gradient(60% 45% at 50% 52%, rgba(15,10,6,.42) 0%, transparent 70%),
+      linear-gradient(180deg, rgba(15,10,6,.55) 0%, rgba(15,10,6,.15) 22%, transparent 45%, transparent 60%, rgba(15,10,6,.38) 85%, rgba(15,10,6,.7) 100%);
+  }
+  .on-photo, .on-photo *{ text-shadow:0 1px 2px rgba(0,0,0,.45), 0 2px 18px rgba(0,0,0,.35); }
+  .photo-treat{ filter:brightness(.92) saturate(1.05) contrast(1.03); }
+
+  .chip{
+    background:var(--line);color:var(--ink);
+    border:1px solid rgba(185,138,78,.35);
+    border-radius:999px;padding:.5rem 1.05rem;font-size:.86rem;font-weight:500;
+  }
+  .chip-photo{ background:rgba(15,10,6,.42);backdrop-filter:blur(4px);color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:.55rem 1.1rem;font-size:.84rem;font-weight:500; }
+
+  .cta{
+    display:inline-flex;align-items:center;gap:.55rem;
+    background:var(--accent);color:#FBF3EC;
+    border-radius:999px;padding:.95rem 1.8rem;font-weight:600;font-size:.98rem;
+    transition:transform .16s ease, box-shadow .16s ease, filter .16s ease;
+    box-shadow:0 10px 26px -12px rgba(192,99,60,.6);
+  }
+  .cta:hover{ transform:scale(1.025);filter:brightness(1.05);box-shadow:0 16px 34px -12px rgba(192,99,60,.7); }
+  .cta-ghost{
+    display:inline-flex;align-items:center;gap:.5rem;
+    color:var(--ink);font-weight:600;font-size:.98rem;
+    border-bottom:1.5px solid var(--or);padding-bottom:2px;
+    transition:gap .18s ease, color .18s ease;
+  }
+  .cta-ghost:hover{ gap:.85rem;color:var(--accent); }
+  .cta-spa{
+    display:inline-flex;align-items:center;gap:.55rem;
+    background:var(--spa);color:#EAF1F2;
+    border-radius:999px;padding:.95rem 1.8rem;font-weight:600;font-size:.98rem;
+    transition:transform .16s ease, filter .16s ease;
+    box-shadow:0 12px 30px -12px rgba(62,124,149,.65);
+  }
+  .cta-spa:hover{ transform:scale(1.025);filter:brightness(1.07); }
+
+  .card{
+    background:#fff;border:1px solid var(--line);border-radius:20px;
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .card:hover{ transform:translateY(-3px);box-shadow:0 22px 44px -26px rgba(58,42,34,.4); }
+
+  .seal{
+    display:flex;align-items:center;justify-content:center;
+    width:2.6rem;height:2.6rem;border-radius:999px;
+    background:var(--accent);color:#FBF3EC;font-family:'Cormorant',serif;
+    font-weight:600;font-size:1.25rem;flex:0 0 auto;
+    box-shadow:0 8px 20px -10px rgba(192,99,60,.7);
+  }
+
+  /* Arbre de vie : segments dessinés one-shot */
+  .tree path, .tree line{ stroke-linecap:round;stroke-linejoin:round; }
+  .tree .leaf{ opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.6); }
+
+  /* Fil d'or vertical */
+  .fil-track{ background:var(--line); }
+  .fil-fill{ background:linear-gradient(180deg,var(--or),var(--accent));height:0; }
+
+  /* Nav */
+  .nav-shell{ transition:background-color .35s ease, box-shadow .35s ease, border-color .35s ease; }
+  .nav-on{ background:rgba(251,243,236,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(185,138,78,.35);box-shadow:0 8px 28px -22px rgba(58,42,34,.5); }
+
+  .grain{ position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.04;mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+  #drawer{ transition:transform .35s cubic-bezier(.2,.7,.2,1); }
+</style>
+</head>
+<body class="antialiased">
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ARBRE DE VIE : watermark fixe fil-de-fer -->
+<svg class="tree" viewBox="0 0 200 520" fill="none" aria-hidden="true"
+     style="position:fixed;left:-2vw;bottom:0;width:min(34vw,300px);height:auto;z-index:0;opacity:.16;pointer-events:none;">
+  <line id="tk-trunk" x1="100" y1="520" x2="100" y2="250" stroke="var(--or)" stroke-width="4"/>
+  <path id="tk-b1" d="M100 320 C 78 300, 56 296, 38 280" stroke="var(--or)" stroke-width="3"/>
+  <path id="tk-b2" d="M100 300 C 124 282, 148 280, 168 262" stroke="var(--or)" stroke-width="3"/>
+  <path id="tk-b3" d="M100 268 C 84 246, 70 238, 56 214" stroke="var(--or)" stroke-width="3"/>
+  <path id="tk-b4" d="M100 258 C 118 236, 134 230, 150 206" stroke="var(--or)" stroke-width="3"/>
+  <path id="tk-b5" d="M100 252 C 96 226, 100 206, 100 182" stroke="var(--or)" stroke-width="2.6"/>
+  <g id="tk-leaves">
+    <ellipse class="leaf" cx="38" cy="278" rx="11" ry="6" fill="var(--sauge)" transform="rotate(-30 38 278)"/>
+    <ellipse class="leaf" cx="168" cy="260" rx="11" ry="6" fill="var(--sauge)" transform="rotate(30 168 260)"/>
+    <ellipse class="leaf" cx="56" cy="212" rx="10" ry="6" fill="var(--sauge)" transform="rotate(-40 56 212)"/>
+    <ellipse class="leaf" cx="150" cy="204" rx="10" ry="6" fill="var(--sauge)" transform="rotate(40 150 204)"/>
+    <ellipse class="leaf" cx="100" cy="178" rx="10" ry="6" fill="var(--sauge)"/>
+    <ellipse class="leaf" cx="78" cy="232" rx="8" ry="5" fill="var(--sauge)" transform="rotate(-20 78 232)"/>
+    <ellipse class="leaf" cx="126" cy="226" rx="8" ry="5" fill="var(--sauge)" transform="rotate(20 126 226)"/>
+  </g>
+</svg>
+
+<!-- NAV -->
+<header class="nav-shell fixed top-0 inset-x-0 z-50">
+  <div class="max-w-6xl mx-auto px-5 sm:px-8 h-[68px] flex items-center justify-between">
+    <a href="#top" class="font-script text-accent text-3xl leading-none">Yuna</a>
+    <nav class="hidden md:flex items-center gap-8 text-[.95rem] font-medium text-ink">
+      <a href="#concept" class="hover:text-accent transition">Le concept</a>
+      <a href="#soins" class="hover:text-accent transition">Les soins</a>
+      <a href="#headspa" class="hover:text-accent transition">Head Spa</a>
+      <a href="#infos" class="hover:text-accent transition">Infos</a>
+      <a href="https://www.planity.com/yuna-concept-by-lea-20620-biguglia" target="_blank" rel="noopener" class="cta !py-2.5 !px-5 !text-sm">Réserver</a>
+    </nav>
+    <div class="flex items-center gap-3 md:hidden">
+      <a href="https://www.planity.com/yuna-concept-by-lea-20620-biguglia" target="_blank" rel="noopener" class="cta !py-2 !px-4 !text-sm">Réserver</a>
+      <button id="burger" aria-label="Ouvrir le menu" class="w-10 h-10 grid place-items-center rounded-full border border-line text-ink">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- DRAWER mobile -->
+<div id="drawer-overlay" class="fixed inset-0 z-50 bg-ink/40 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300"></div>
+<aside id="drawer" class="fixed top-0 right-0 z-[60] h-full w-[82%] max-w-xs bg-bg translate-x-full shadow-2xl">
+  <div class="p-6 flex items-center justify-between border-b border-line">
+    <span class="font-script text-accent text-2xl">Yuna concept</span>
+    <button id="drawer-close" aria-label="Fermer le menu" class="w-9 h-9 grid place-items-center rounded-full border border-line">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+    </button>
+  </div>
+  <nav class="flex flex-col p-6 gap-5 text-lg font-display text-ink">
+    <a href="#concept" class="drawer-link">Le concept</a>
+    <a href="#soins" class="drawer-link">Les soins</a>
+    <a href="#headspa" class="drawer-link">Head Spa</a>
+    <a href="#pourquoi" class="drawer-link">Pourquoi Yuna</a>
+    <a href="#infos" class="drawer-link">Infos &amp; venir</a>
+    <a href="https://www.planity.com/yuna-concept-by-lea-20620-biguglia" target="_blank" rel="noopener" class="cta mt-2 justify-center">Réserver sur Planity</a>
+    <a href="tel:+33663809897" class="cta-ghost mt-1">Appeler le salon</a>
+  </nav>
+</aside>
+
+<main id="top">
+
+  <!-- ================= HERO (ACTE 0, ivoire) ================= -->
+  <section class="relative pt-28 pb-16 sm:pt-32 sm:pb-20 px-5 sm:px-8" data-acte="#FBF3EC">
+    <div class="max-w-6xl mx-auto grid lg:grid-cols-[1.05fr_.95fr] gap-10 lg:gap-14 items-center">
+      <!-- Texte -->
+      <div class="relative z-10">
+        <p class="eyebrow text-accent" data-reveal>Bien-être naturel · Biguglia, Haute-Corse</p>
+        <h1 class="mt-5" data-reveal>
+          <span class="font-script text-accent block leading-[.95]" style="font-size:clamp(3rem,11vw,6.5rem)">Yuna concept</span>
+          <span class="font-display italic text-ink/80 block mt-1" style="font-size:clamp(1.6rem,4.5vw,2.6rem)">by Léa</span>
+        </h1>
+        <p class="lede mt-6 max-w-xl text-[1.06rem] text-ink/85" data-reveal>
+          Un cocon de bien-être, trois façons de prendre soin de vous. Coiffure naturelle, massages et réflexologie réunis sous un même toit, par les mains de Léa.
+        </p>
+        <div class="mt-8 flex flex-wrap items-center gap-4" data-reveal>
+          <a href="https://www.planity.com/yuna-concept-by-lea-20620-biguglia" target="_blank" rel="noopener" class="cta">
+            Réserver sur Planity
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a href="#concept" class="cta-ghost">Découvrir le rituel</a>
+        </div>
+        <div class="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3 text-[.9rem] text-ink-2" data-reveal>
+          <span class="inline-flex items-center gap-1.5"><span class="text-accent">★★★★★</span> <strong class="text-ink font-semibold">5,0</strong> Google</span>
+          <span class="inline-flex items-center gap-1.5"><span class="text-accent">★★★★★</span> <strong class="text-ink font-semibold">4,9</strong> Planity</span>
+          <span class="inline-flex items-center gap-1.5">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--sauge)" stroke-width="2"><path d="M12 22s8-4 8-12V5l-8-3-8 3v5c0 8 8 12 8 12z"/></svg>
+            100% produits naturels Natulique
+          </span>
+        </div>
+      </div>
+      <!-- Composition photo -->
+      <div class="relative" data-reveal>
+        <div class="relative overflow-hidden rounded-[28px] border border-or/40 shadow-[0_40px_80px_-40px_rgba(58,42,34,.55)]" style="aspect-ratio:4/5;">
+          <img src="./assets/images/salon-05.jpg" alt="Cabine de massage en cocon de bougies chez Yuna à Biguglia" loading="eager" fetchpriority="high" class="w-full h-full object-cover photo-treat"/>
+        </div>
+        <div class="absolute -bottom-8 -left-4 sm:-left-8 w-[55%] max-w-[230px] overflow-hidden rounded-[20px] border-2 border-bg shadow-[0_28px_50px_-26px_rgba(58,42,34,.6)] ring-1 ring-or/40">
+          <img src="./assets/images/salon-01.jpg" alt="Espace coiffure mur terracotta et miroir doré chez Yuna" loading="lazy" class="w-full object-cover" style="aspect-ratio:4/3;"/>
+        </div>
+        <span class="chip absolute top-4 right-4 !bg-bg/90 backdrop-blur-sm font-display italic text-accent">Le cocon</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MANIFESTE LÉA ================= -->
+  <section class="relative px-5 sm:px-8 py-16 sm:py-24" data-acte="#FBF3EC">
+    <div class="max-w-3xl mx-auto text-center">
+      <div class="flex justify-center mb-8" data-reveal>
+        <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full overflow-hidden ring-2 ring-or/50 shadow-[0_18px_38px_-22px_rgba(58,42,34,.6)]">
+          <img src="./assets/images/salon-02.jpg" alt="Logo manuscrit, arbre de vie en bois et chèque cadeau Yuna" loading="lazy" class="w-full h-full object-cover"/>
+        </div>
+      </div>
+      <p class="eyebrow text-ink-2" data-reveal>La main qui prend soin</p>
+      <p class="font-display italic text-ink mt-5" style="font-size:clamp(1.6rem,4vw,2.6rem);line-height:1.4" data-reveal>
+        Un seul lieu, trois façons de prendre soin de vous. Par les mains de Léa, depuis quinze ans.
+      </p>
+      <p class="lede mt-6 max-w-xl mx-auto text-ink-2" data-reveal>
+        Coiffeuse depuis quinze ans, praticienne en réflexologie et énergétique chinoise, Léa a réuni ses savoir-faire dans un même cocon. Des produits 100% naturels Natulique, et une seule intention : que vous repartiez apaisée.
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= LE CONCEPT 3-EN-1 (fil d'or) ================= -->
+  <section id="concept" class="relative px-5 sm:px-8 py-14 sm:py-20 scroll-mt-20" data-acte="#FBF3EC">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-12" data-reveal>
+        <p class="eyebrow text-accent">Le rituel en trois temps</p>
+        <h2 class="font-display text-ink mt-3" style="font-size:clamp(1.8rem,4.5vw,2.9rem)">Trois univers, une même philosophie</h2>
+        <p class="lede mt-4 max-w-xl mx-auto text-ink-2">On entre dans la chaleur, on glisse vers le cocon, on se rafraîchit. Comme une séance qui monte en température, puis vous délasse.</p>
+      </div>
+
+      <div id="fil-section" class="relative">
+        <!-- Fil d'or vertical (desktop) -->
+        <div class="hidden md:block absolute left-1/2 -translate-x-1/2 top-2 bottom-2 w-[3px] fil-track rounded-full overflow-hidden">
+          <div id="fil-fill" class="fil-fill w-full rounded-full"></div>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6 md:gap-8 relative z-10">
+          <a href="#soins" class="card p-7 text-center block group" data-reveal>
+            <div class="flex justify-center mb-5"><span class="seal">01</span></div>
+            <h3 class="font-display font-semibold text-ink text-xl">Coiffure naturelle</h3>
+            <p class="lede mt-3 text-[.95rem] text-ink-2">Coupe, coloration végétale et soins capillaires Natulique. La chaleur de la terracotta.</p>
+            <span class="inline-block mt-4 text-[.8rem] font-semibold text-accent group-hover:underline">L'acte chaud</span>
+          </a>
+          <a href="#soins" class="card p-7 text-center block group md:mt-10" data-reveal>
+            <div class="flex justify-center mb-5"><span class="seal">02</span></div>
+            <h3 class="font-display font-semibold text-ink text-xl">Massage &amp; Réflexologie</h3>
+            <p class="lede mt-3 text-[.95rem] text-ink-2">Le corps qui se dénoue, à la bougie. Réflexologie plantaire, palmaire, faciale et énergétique chinoise.</p>
+            <span class="inline-block mt-4 text-[.8rem] font-semibold text-accent group-hover:underline">Le cocon</span>
+          </a>
+          <a href="#headspa" class="card p-7 text-center block group md:mt-20" data-reveal>
+            <div class="flex justify-center mb-5"><span class="seal">03</span></div>
+            <h3 class="font-display font-semibold text-ink text-xl">Head Spa &amp; Hair Spa</h3>
+            <p class="lede mt-3 text-[.95rem] text-ink-2">Le rituel signature. Bain vapeur, massage crânien, fraîcheur apaisante sous la lumière.</p>
+            <span class="inline-block mt-4 text-[.8rem] font-semibold text-spa group-hover:underline">La fraîcheur</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ACTE 1 : COIFFURE (chaud) ================= -->
+  <section id="soins" class="relative px-5 sm:px-8 py-16 sm:py-24 scroll-mt-16" data-acte="#FBF3EC">
+    <div class="max-w-6xl mx-auto grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+      <div data-reveal>
+        <div class="relative overflow-hidden rounded-[26px] border border-or/40 shadow-[0_36px_70px_-40px_rgba(58,42,34,.5)]" style="aspect-ratio:4/3;">
+          <img src="./assets/images/salon-01.jpg" alt="Espace coiffure mur terracotta et miroir doré chez Yuna" loading="lazy" class="w-full h-full object-cover"/>
+        </div>
+      </div>
+      <div>
+        <div class="flex items-center gap-3 mb-4" data-reveal>
+          <span class="seal">01</span>
+          <span class="eyebrow text-accent">Acte premier · La chaleur</span>
+        </div>
+        <h2 class="font-display text-ink" style="font-size:clamp(1.8rem,4.5vw,2.9rem)" data-reveal>La coiffure, version naturelle</h2>
+        <p class="lede mt-5 text-ink/85" data-reveal>
+          Chez Yuna, prendre soin de vos cheveux veut dire prendre soin de leur santé. Léa travaille exclusivement avec Natulique, une gamme professionnelle 95 à 100% naturelle : shampooings, soins, colorations végétales et poudres éclaircissantes, sans agressivité.
+        </p>
+        <div class="mt-6 flex items-start gap-4" data-reveal>
+          <div class="w-28 sm:w-36 flex-none overflow-hidden rounded-2xl border border-line">
+            <img src="./assets/images/salon-03.jpg" alt="Gamme de soins naturels Natulique bio sur étagère bois" loading="lazy" class="w-full object-cover" style="aspect-ratio:3/4;"/>
+          </div>
+          <p class="lede text-[.95rem] text-ink-2 pt-1">Une démarche éco-responsable et une couleur respectueuse de votre fibre capillaire. Le résultat se voit, le geste se ressent.</p>
+        </div>
+        <ul class="mt-7 flex flex-wrap gap-2.5" data-reveal>
+          <li class="chip">Coupe &amp; coiffage</li>
+          <li class="chip">Coloration végétale</li>
+          <li class="chip">Soin Natulique</li>
+          <li class="chip">Hair Spa &amp; brushing</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ACTE 2 : MASSAGE & RÉFLEXO (cocon ambre) ================= -->
+  <section class="relative scroll-mt-16" data-acte="#F6EAE0">
+    <!-- Money shot bandeau -->
+    <div class="relative overflow-hidden">
+      <img src="./assets/images/salon-05.jpg" alt="Cabine de massage en cocon de bougies, ambiance chaude chez Yuna" loading="lazy" class="w-full h-[58vh] min-h-[380px] object-cover photo-treat"/>
+      <div class="scrim"></div>
+      <div class="absolute inset-0 flex items-center px-5 sm:px-8">
+        <div class="max-w-6xl mx-auto w-full on-photo">
+          <div class="flex items-center gap-3 mb-4" data-reveal>
+            <span class="seal !bg-white/15 !backdrop-blur-sm ring-1 ring-white/40">02</span>
+            <span class="eyebrow" style="color:#FFE7B8">Acte deux · Le cocon</span>
+          </div>
+          <h2 class="font-display text-white max-w-2xl" style="font-size:clamp(2rem,5.5vw,3.4rem);line-height:1.05" data-reveal>Le corps qui se dénoue</h2>
+          <p class="lede mt-4 max-w-xl text-white/95" data-reveal>À la lueur des bougies, le temps ralentit. Massages du corps et réflexologie viennent relâcher les tensions, un geste après l'autre.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Détail réflexologie -->
+    <div class="px-5 sm:px-8 py-16 sm:py-20">
+      <div class="max-w-6xl mx-auto grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+        <div data-reveal>
+          <div class="overflow-hidden rounded-[26px] border border-or/40 shadow-[0_36px_70px_-40px_rgba(58,42,34,.5)]" style="aspect-ratio:4/3;">
+            <img src="./assets/images/salon-04.jpg" alt="Cabine de massage au papier-peint feuilles tropicales chez Yuna" loading="lazy" class="w-full h-full object-cover"/>
+          </div>
+        </div>
+        <div>
+          <h3 class="font-display font-semibold text-ink text-2xl sm:text-3xl" data-reveal>La réflexologie &amp; l'énergétique chinoise</h3>
+          <p class="lede mt-5 text-ink/85" data-reveal>
+            Praticienne formée à la réflexologie et à l'énergétique chinoise, Léa travaille les zones réflexes pour rééquilibrer le corps en douceur : plantaire, palmaire, cranio-faciale ou en soin complet.
+          </p>
+          <ul class="mt-6 space-y-3" data-reveal>
+            <li class="flex items-start gap-3"><span class="mt-2 w-2 h-2 rounded-full flex-none" style="background:var(--sauge)"></span><span class="lede text-[.97rem] text-ink-2"><strong class="text-ink font-semibold">Plantaire</strong> : relance la circulation et la détente profonde.</span></li>
+            <li class="flex items-start gap-3"><span class="mt-2 w-2 h-2 rounded-full flex-none" style="background:var(--sauge)"></span><span class="lede text-[.97rem] text-ink-2"><strong class="text-ink font-semibold">Palmaire &amp; faciale</strong> : un moment court, ciblé, idéal en pause.</span></li>
+            <li class="flex items-start gap-3"><span class="mt-2 w-2 h-2 rounded-full flex-none" style="background:var(--sauge)"></span><span class="lede text-[.97rem] text-ink-2"><strong class="text-ink font-semibold">Soin complet</strong> : le rituel énergétique d'une heure trente.</span></li>
+          </ul>
+          <div class="mt-7 flex flex-wrap gap-2.5" data-reveal>
+            <span class="chip">Plantaire 65 EUR</span>
+            <span class="chip">Palmaire 30 EUR</span>
+            <span class="chip">Faciale 45 EUR</span>
+            <span class="chip">Complète 90 EUR</span>
+          </div>
+          <p class="mt-4 text-[.84rem] text-ink-2 italic" data-reveal>Tarifs indicatifs. Détail et disponibilités sur Planity.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ACTE 3 : HEAD SPA (fraîcheur bleu spa) ================= -->
+  <section id="headspa" class="relative scroll-mt-16" data-acte="#EAF1F2">
+    <div class="relative overflow-hidden">
+      <img src="./assets/images/salon-06.jpg" alt="Rituel Head Spa avec bac inclinable et lumière LED bleue chez Yuna" loading="lazy" class="w-full h-[72vh] min-h-[480px] object-cover photo-treat"/>
+      <div class="scrim"></div>
+      <div class="absolute inset-0 flex items-end px-5 sm:px-8 pb-12 sm:pb-16">
+        <div class="max-w-6xl mx-auto w-full on-photo">
+          <div class="max-w-2xl">
+            <div class="flex items-center gap-3 mb-4" data-reveal>
+              <span class="seal !bg-spa ring-1 ring-white/40">03</span>
+              <span class="eyebrow" style="color:#CFE6EE">Acte trois · La fraîcheur</span>
+            </div>
+            <h2 class="font-display text-white" style="font-size:clamp(2rem,5.5vw,3.6rem);line-height:1.05" data-reveal>Head Spa : le rituel signature</h2>
+            <p class="lede mt-5 text-white/95" data-reveal>
+              Le climax de la séance. Bain de vapeur, brume apaisante, massage crânien et brushing, en version purifiante, hydratante ou réparatrice. Un rituel d'une à deux heures pour le cuir chevelu, l'esprit et tout le reste.
+            </p>
+            <div class="mt-7 flex flex-wrap items-center gap-3" data-reveal>
+              <a href="https://www.planity.com/yuna-concept-by-lea-20620-biguglia" target="_blank" rel="noopener" class="cta-spa">
+                Réserver mon Head Spa
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+              <span class="chip-photo">Purifiant · Hydratant · Réparateur</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= POURQUOI YUNA (preuve, retour chaud) ================= -->
+  <section id="pourquoi" class="relative px-5 sm:px-8 py-16 sm:py-24 scroll-mt-16" data-acte="#FBF3EC">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-12" data-reveal>
+        <p class="eyebrow text-accent">Pourquoi Yuna</p>
+        <h2 class="font-display text-ink mt-3" style="font-size:clamp(1.8rem,4.5vw,2.9rem)">Le naturel, l'expertise, la confiance</h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <article class="card overflow-hidden" data-reveal>
+          <div class="h-44 overflow-hidden"><img src="./assets/images/salon-03.jpg" alt="Gamme de soins naturels Natulique bio sur étagère bois" loading="lazy" class="w-full h-full object-cover"/></div>
+          <div class="p-6">
+            <h3 class="font-display font-semibold text-ink text-xl">100% naturel Natulique</h3>
+            <p class="lede mt-3 text-[.95rem] text-ink-2">Des produits 95 à 100% naturels pour vos cheveux et votre peau. Une démarche éco-responsable, du premier shampooing au dernier soin.</p>
+          </div>
+        </article>
+
+        <article class="card p-7 flex flex-col justify-center text-center" data-reveal>
+          <div class="text-accent text-lg">★★★★★</div>
+          <p class="font-display text-ink mt-2" style="font-size:2.6rem;line-height:1">5,0</p>
+          <p class="text-ink-2 text-[.92rem]">sur Google</p>
+          <div class="my-4 h-px bg-line"></div>
+          <p class="font-display text-ink" style="font-size:2.2rem;line-height:1">4,9</p>
+          <p class="text-ink-2 text-[.92rem]">sur Planity, 90 avis cumulés</p>
+          <p class="mt-3 text-[.84rem] text-ink-2">Accueil et propreté notés 5/5</p>
+        </article>
+
+        <article class="card overflow-hidden" data-reveal>
+          <div class="h-44 overflow-hidden"><img src="./assets/images/salon-02.jpg" alt="Logo manuscrit, arbre de vie en bois et chèque cadeau Yuna" loading="lazy" class="w-full h-full object-cover"/></div>
+          <div class="p-6">
+            <h3 class="font-display font-semibold text-ink text-xl">Le chèque cadeau</h3>
+            <p class="lede mt-3 text-[.95rem] text-ink-2">Offrez un moment de bien-être : coiffure, massage ou Head Spa. Un cadeau qui fait du bien, à demander au salon.</p>
+            <a href="tel:+33663809897" class="cta-ghost mt-4">Offrir un soin</a>
+          </div>
+        </article>
+      </div>
+
+      <div class="grid sm:grid-cols-3 gap-6 mt-10">
+        <blockquote class="font-display italic text-ink/85 text-lg border-l-2 border-or pl-5" data-reveal>« Accueil génial, très gentille et très professionnelle. »</blockquote>
+        <blockquote class="font-display italic text-ink/85 text-lg border-l-2 border-or pl-5" data-reveal>« Au top comme d'habitude. »</blockquote>
+        <blockquote class="font-display italic text-ink/85 text-lg border-l-2 border-or pl-5" data-reveal>« Très contente. »</blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= INFOS & VENIR ================= -->
+  <section id="infos" class="relative px-5 sm:px-8 py-16 sm:py-24 scroll-mt-16" data-acte="#FBF3EC">
+    <div class="max-w-6xl mx-auto grid lg:grid-cols-2 gap-10 lg:gap-14 items-stretch">
+      <div data-reveal>
+        <p class="eyebrow text-accent">Venir chez Yuna</p>
+        <h2 class="font-display text-ink mt-3" style="font-size:clamp(1.8rem,4.5vw,2.7rem)">Réserver votre moment</h2>
+
+        <div class="mt-8 space-y-6">
+          <div class="flex items-start gap-4">
+            <span class="w-10 h-10 rounded-full grid place-items-center bg-line text-accent flex-none">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.5 7-11a7 7 0 1 0-14 0c0 4.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            </span>
+            <div>
+              <p class="font-semibold text-ink">Espace Artium</p>
+              <p class="text-ink-2">Route d'Ortale, 20620 Biguglia</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4">
+            <span class="w-10 h-10 rounded-full grid place-items-center bg-line text-accent flex-none">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            </span>
+            <div class="w-full">
+              <p class="font-semibold text-ink mb-2">Horaires</p>
+              <dl class="text-[.95rem] divide-y divide-line/70 border-y border-line/70">
+                <div class="flex justify-between py-2"><dt class="text-ink-2">Mardi au Samedi</dt><dd class="text-ink font-medium">09:00 - 18:00</dd></div>
+                <div class="flex justify-between py-2"><dt class="text-ink-2">Dimanche &amp; Lundi</dt><dd class="text-ink-2">Fermé</dd></div>
+              </dl>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4">
+            <span class="w-10 h-10 rounded-full grid place-items-center bg-line text-accent flex-none">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L20 13l-1 4-3 1c-7 0-12-5-12-12z"/></svg>
+            </span>
+            <div>
+              <p class="font-semibold text-ink">Téléphone</p>
+              <a href="tel:+33663809897" class="text-accent font-medium hover:underline">06 63 80 98 97</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-9 flex flex-wrap gap-4">
+          <a href="https://www.planity.com/yuna-concept-by-lea-20620-biguglia" target="_blank" rel="noopener" class="cta">
+            Réserver sur Planity
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a href="tel:+33663809897" class="cta-ghost">Appeler le salon</a>
+        </div>
+      </div>
+
+      <div data-reveal class="min-h-[340px]">
+        <iframe title="Localisation de Yuna concept by Léa à Biguglia" src="https://maps.google.com/maps?q=42.5937348,9.4363509&z=15&output=embed" loading="lazy" class="w-full h-full min-h-[340px]" style="border:0;border-radius:20px;"></iframe>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="relative px-5 sm:px-8 pt-14 pb-10 border-t border-line/70" data-acte="#FBF3EC">
+  <div class="max-w-6xl mx-auto">
+    <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-8">
+      <div>
+        <p class="font-script text-accent text-4xl sm:text-5xl leading-none">Yuna concept by Léa</p>
+        <p class="font-display italic text-ink-2 mt-2 text-lg">Coiffure, hair spa et réflexologie.</p>
+      </div>
+      <div class="text-[.92rem] text-ink-2 sm:text-right space-y-1">
+        <p>Espace Artium, route d'Ortale</p>
+        <p>20620 Biguglia, Haute-Corse</p>
+        <p><a href="tel:+33663809897" class="hover:text-accent">06 63 80 98 97</a></p>
+        <p>Mar au Sam, 09:00 - 18:00</p>
+      </div>
+    </div>
+    <div class="mt-10 pt-6 border-t border-line/70 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-[.8rem] text-ink-2">
+      <p>© <span id="year"></span> Yuna concept by Léa. Tous droits réservés.</p>
+      <p>Site réalisé avec soin par SpeedPost.</p>
+    </div>
+  </div>
+</footer>
+
+<script type="module">
+  import { animate, inView } from 'https://cdn.jsdelivr.net/npm/motion@10.18.0/+esm';
+  document.documentElement.classList.add('js-ready');
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  /* ---- Reveals one-shot ---- */
+  inView('[data-reveal]', (el) => {
+    animate(el, { opacity:[0,1], transform:['translateY(18px)','translateY(0)'] },
+      { duration:0.5, easing:[0.2,0.7,0.2,1] });
+  }, { amount:0.18 });
+
+  /* ---- Transition de température (one-shot par entrée de section) ---- */
+  const sections = document.querySelectorAll('[data-acte]');
+  sections.forEach((sec) => {
+    inView(sec, () => {
+      const c = sec.getAttribute('data-acte');
+      document.body.style.setProperty('--ambient', c);
+      document.querySelector('meta[name=theme-color]')?.setAttribute('content', c);
+    }, { amount:0.4 });
+  });
+
+  /* ---- Arbre de vie : segments dessinés une fois, par acte ---- */
+  function prep(el){
+    const len = el.getTotalLength();
+    el.style.strokeDasharray = len;
+    el.style.strokeDashoffset = len;
+    return len;
+  }
+  const trunk = document.getElementById('tk-trunk');
+  const branches = ['tk-b1','tk-b2','tk-b3','tk-b4','tk-b5'].map(id => document.getElementById(id));
+  const leaves = Array.from(document.querySelectorAll('#tk-leaves .leaf'));
+  [trunk, ...branches].forEach(prep);
+
+  function drawSeg(el, dur=0.9, delay=0){
+    animate(el, { strokeDashoffset:[el.getTotalLength(), 0] },
+      { duration:dur, delay, easing:[0.2,0.7,0.2,1] });
+  }
+  function growLeaves(delayBase=0){
+    leaves.forEach((lf, i) => {
+      animate(lf, { opacity:[0,1], transform:['scale(.6)','scale(1)'] },
+        { duration:0.5, delay:delayBase + i*0.08, easing:[0.2,0.7,0.2,1] });
+    });
+  }
+
+  // tronc : hero
+  inView(document.querySelector('main > section'), () => drawSeg(trunk, 1.1), { amount:0.3 });
+  // branches : section concept
+  inView(document.getElementById('concept'), () => {
+    branches.forEach((b, i) => drawSeg(b, 0.8, i*0.12));
+  }, { amount:0.3 });
+  // feuilles : head spa (plein feuillage au climax)
+  inView(document.getElementById('headspa'), () => growLeaves(0.1), { amount:0.25 });
+
+  /* ---- Fil d'or : hauteur 0 -> 100% une fois ---- */
+  const fil = document.getElementById('fil-fill');
+  if (fil) {
+    inView(document.getElementById('fil-section'), () => {
+      animate(fil, { height:['0%','100%'] }, { duration:1.2, easing:[0.2,0.7,0.2,1] });
+    }, { amount:0.25 });
+  }
+
+  /* ---- Nav densification ---- */
+  const nav = document.querySelector('.nav-shell');
+  const onScroll = () => nav.classList.toggle('nav-on', window.scrollY > 40);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive:true });
+
+  /* ---- Drawer mobile ---- */
+  const drawer = document.getElementById('drawer');
+  const overlay = document.getElementById('drawer-overlay');
+  const openD = () => { drawer.style.transform='translateX(0)'; overlay.style.opacity='1'; overlay.style.pointerEvents='auto'; document.body.style.overflow='hidden'; };
+  const closeD = () => { drawer.style.transform='translateX(100%)'; overlay.style.opacity='0'; overlay.style.pointerEvents='none'; document.body.style.overflow=''; };
+  document.getElementById('burger').addEventListener('click', openD);
+  document.getElementById('drawer-close').addEventListener('click', closeD);
+  overlay.addEventListener('click', closeD);
+  document.querySelectorAll('.drawer-link').forEach(a => a.addEventListener('click', closeD));
+</script>
+</body>
+</html>
